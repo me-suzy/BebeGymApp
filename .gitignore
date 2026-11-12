@@ -1,0 +1,13 @@
+# Conturi, setări locale, baze de date și copii de siguranță
+.env
+.env.*
+*.sqlite*
+*.db
+*.zip
+*.log
+error_log
+admin/setup-key.php
+images/upload-*
+backup/
+bebegymapp-cms-data/
+__pycache__/

@@ -1,0 +1,38 @@
+Options -Indexes
+DirectoryIndex index.html index.php
+# Serve public HTML as static files despite PHP mappings in the parent site.
+<IfModule mod_mime.c>
+RemoveHandler .html .htm
+RemoveType .html .htm
+AddType text/html .html .htm
+</IfModule>
+<FilesMatch "\.(html|htm)$">
+SetHandler default-handler
+ForceType text/html
+</FilesMatch>
+<FilesMatch "\.(sqlite|py|json|ps1|md|log)$">
+Require all denied
+</FilesMatch>
+<Files "router.php">
+Require all denied
+</Files>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml application/xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType image/webp "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/gif "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType text/css "access plus 0 seconds"
+ExpiresByType application/javascript "access plus 0 seconds"
+</IfModule>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

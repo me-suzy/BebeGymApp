@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^backup(?:-cron)?\.php$">
+Require all denied
+</FilesMatch>
+<Files "setup-key.php">
+Require all denied
+</Files>
+<Files "core.php">
+Require all denied
+</Files>
+<Files "optimize.php">
+Require all denied
+</Files>
+<FilesMatch "^(blog|navigation)\.php$">
+Require all denied
+</FilesMatch>
